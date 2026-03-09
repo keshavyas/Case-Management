@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <style>
+            body {
+        background: #f1f5f9;
+        color: #fff;
+      }
+
+      .text-black-strong {
+        color: rgba(0, 0, 0, 0.92);
+      }
+    </style>
+     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+            },
+          },
+        },
+      };
+    
+    </script>   
+</head>
+<body>
+      <div class="relative">
+          <div class="rounded-3xl bg-slate-900/90 ring-1 ring-white/10 backdrop-blur p-8 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <h2 id="auth-title" class="text-xl font-semibold text-white-strong">Sign in</h2>
+              <div class="flex rounded-full bg-white/10 p-1">
+                <button
+                  id="tab-signin"
+                  class="px-4 py-2 rounded-full text-sm font-semibold text-white-strong bg-white/20 transition focus:outline-none"
+                >
+                  Sign in
+                </button>
+                <button
+                  id="tab-signup"
+                  class="px-4 py-2 rounded-full text-sm font-semibold text-white/70 transition hover:text-white-strong focus:outline-none"
+                >
+                  Sign up
+                </button>
+              </div>
+            </div>
+
+            <div id="auth-container" class="mt-8">
+              <!-- login form shown by default -->
+              <form id="login-form" class="space-y-6" action="#" method="POST">
+                <div>
+                  <label for="login-email" class="block text-sm font-medium text-white/70">
+                    Email address
+                  </label>
+                  <div class="mt-1">
+                    <input
+                      id="login-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      class="block w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="login-password" class="block text-sm font-medium text-white/70">
+                    Password
+                  </label>
+                  <div class="mt-1">
+                    <input
+                      id="login-password"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      required
+                      class="block w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                  <label class="flex items-center gap-2 text-sm text-white/70">
+                    <input type="checkbox" class="h-4 w-4 rounded border-white/30 bg-white/10 text-brand-400 focus:ring-brand-400" />
+                    Remember me
+                  </label>
+                  <a href="#" class="text-sm font-medium text-brand-200 hover:text-white">
+                    Forgot password?
+                  </a>
+                </div>
+
+                <div>
+                  <button
+                    type="submit"
+                    class="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-brand-400 via-brand-500 to-indigo-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:ring-offset-2 focus:ring-offset-slate-900"
+                  >
+                    Sign in
+                  </button>
+                </div>
+
+                <p class="text-center text-sm text-white/60">
+                 
+                  <button id="cta-signup" type="button" class="font-semibold text-white hover:text-brand-200">
+                    Create an account
+                  </button>
+                </p>
+              </form>
+
+              <form id="signup-form" class="hidden space-y-6" action="#" method="POST">
+                <div>
+                  <label for="signup-name" class="block text-sm font-medium text-white/70">
+                    Full name
+                  </label>
+                  <div class="mt-1">
+                    <input
+                      id="signup-name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      required
+                      class="block w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      placeholder="Jane Doe"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="signup-email" class="block text-sm font-medium text-white/70">
+                    Email address
+                  </label>
+                  <div class="mt-1">
+                    <input
+                      id="signup-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      class="block w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label for="signup-password" class="block text-sm font-medium text-white/70">
+                      Password
+                    </label>
+                    <div class="mt-1">
+                      <input
+                        id="signup-password"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        class="block w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                        placeholder="••••••••"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="signup-confirm" class="block text-sm font-medium text-white/70">
+                      Confirm password
+                    </label>
+                    <div class="mt-1">
+                      <input
+                        id="signup-confirm"
+                        name="confirm-password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        class="block w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                        placeholder="••••••••"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <input
+                    id="signup-terms"
+                    name="terms"
+                    type="checkbox"
+                    class="mt-1 h-4 w-4 rounded border-white/30 bg-white/10 text-brand-400 focus:ring-brand-400"
+                    required
+                  />
+                  <label for="signup-terms" class="text-sm text-white/70">
+                    I agree to the <a href="#" class="font-medium text-brand-200 hover:text-white">Terms of Service</a> and <a href="#" class="font-medium text-brand-200 hover:text-white">Privacy Policy</a>.
+                  </label>
+                </div>
+
+                <div>
+                  <button
+                    type="submit"
+                    class="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-brand-400 via-brand-500 to-indigo-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:ring-offset-2 focus:ring-offset-slate-900"
+                  >
+                    Create account
+                  </button>
+                </div>
+
+                <p class="text-center text-sm text-white/60">
+                  Already have an account?
+                  <button id="cta-signin" type="button" class="font-semibold text-white hover:text-brand-200">
+                    Sign in
+                  </button>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+        <script src="/js/script.js"></script>
+    </div>
+</body>
+</html>

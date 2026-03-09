@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Management</title>
+    <style>
+        body {
+        background: #f1f5f9;
+        color: #fff;
+      }
+
+      .text-black-strong {
+        color: rgba(0, 0, 0, 0.92);
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+            },
+          },
+        },
+      };
+    
+    </script>
+  </head>
+  <body  class="min-h-screen">
+
+    <div class="min-h-screen flex items-center justify-center px-4 py-12">
+      <div class="w-full max-w-6xl grid gap-10 lg:grid-cols-2">
+        <div class="flex flex-col justify-center gap-6 text-center lg:text-left">
+           
+          <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl text-black">
+            Case Management
+          </h1>
+          <p class="text-lg text-black/80">
+            Stay on top of every case, collaborate with your team, and keep everything moving forward from one dashboard.
+          </p>
+           <a href="/pages/auth.html" target="auth" class="bg-black text-white px-6 py-3 rounded w-fit"> Login / Sign Up </a>
+        </div>
+        <div>
+    <iframe name="auth" class="w-full h-[500px] border rounded"></iframe>
+  </div>
+   </div>
+  </body>
+</html>
